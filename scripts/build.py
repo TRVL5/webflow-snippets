@@ -575,6 +575,7 @@ def build_index(snippets: list[dict], base_url: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Webflow Code Snippets &amp; Tools — Free Copy-Paste HTML/CSS/JS</title>
   <meta name="description" content="Production-ready copy-paste HTML, CSS, and JavaScript snippets for Webflow: Lenis smooth scroll, custom scrollbar, marquee, dark mode, calculator, and more." />
+  <meta name="google-site-verification" content="cQMwufHC0BaXbaKtTMCnPUbofdHv3sUsjJnDVfToG_I" />
   <link rel="canonical" href="{canonical}" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Webflow Code Snippets &amp; Tools" />
