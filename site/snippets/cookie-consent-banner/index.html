@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lightweight Cookie Notice Banner Code for Webflow (No Bloat) | Webflow Snippets</title>
+  <meta name="description" content="Minimal, responsive cookie notice banner for Webflow that stores consent in localStorage and stays lightweight without heavy third-party scripts." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/cookie-consent-banner/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Lightweight Cookie Notice Banner Code for Webflow (No Bloat)" />
+  <meta property="og:description" content="Minimal, responsive cookie notice banner for Webflow that stores consent in localStorage and stays lightweight without heavy third-party scripts." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/cookie-consent-banner/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lightweight Cookie Notice Banner Code for Webflow (No Bloat)", "description": "Minimal, responsive cookie notice banner for Webflow that stores consent in localStorage and stays lightweight without heavy third-party scripts.", "url": "https://webflow-snippets.pages.dev/snippets/cookie-consent-banner/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-cookie-consent-banner" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · UI &amp; Interactive</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed or Footer Code</span>
+    <h1>Lightweight Cookie Notice Banner</h1>
+    <p>Clean dark floating notice bar with Accept and Decline buttons and localStorage persistence.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/cookie-consent-banner.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/cookie-consent-banner.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;div class=&quot;wf-cookie&quot; id=&quot;wf-cookie&quot; role=&quot;dialog&quot; aria-label=&quot;Cookie notice&quot; hidden&gt;
+  &lt;p&gt;We use essential cookies to keep this site working smoothly. &lt;a href=&quot;/privacy&quot;&gt;Learn more&lt;/a&gt;.&lt;/p&gt;
+  &lt;div class=&quot;wf-cookie-actions&quot;&gt;
+    &lt;button type=&quot;button&quot; data-consent=&quot;declined&quot;&gt;Decline&lt;/button&gt;
+    &lt;button type=&quot;button&quot; data-consent=&quot;accepted&quot; class=&quot;is-primary&quot;&gt;Accept&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.wf-cookie {
+  position: fixed;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #111827;
+  color: #f3f4f6;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 14px/1.45 system-ui, sans-serif;
+  z-index: 9998;
+}
+.wf-cookie[hidden] { display: none; }
+.wf-cookie p { margin: 0; flex: 1 1 260px; }
+.wf-cookie a { color: #93c5fd; }
+.wf-cookie-actions { display: flex; gap: 8px; }
+.wf-cookie button {
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: #f3f4f6;
+  padding: 7px 14px;
+  font: 500 13px/1 system-ui, sans-serif;
+}
+.wf-cookie button.is-primary {
+  background: #4353ff;
+  border-color: #4353ff;
+}
+&lt;/style&gt;
+
+&lt;script&gt;
+(function () {
+  const KEY = &#x27;wf-cookie-consent&#x27;;
+  const banner = document.getElementById(&#x27;wf-cookie&#x27;);
+  if (!banner || localStorage.getItem(KEY)) return;
+
+  banner.hidden = false;
+  banner.querySelectorAll(&#x27;[data-consent]&#x27;).forEach((btn) =&gt; {
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      localStorage.setItem(KEY, btn.getAttribute(&#x27;data-consent&#x27;));
+      banner.hidden = true;
+    });
+  });
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed or Footer Code</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-cookie-consent-banner" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Replace /privacy with your real Privacy Policy URL.</li><li>For strict GDPR/CCPA script gating, connect your analytics loader to the saved choice in localStorage.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=cookie-consent-banner" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../dark-light-mode-toggle/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Dark / Light Toggle</h2>
+  <p>Add a dark and light mode switch to Webflow that remembers the visitor&#x27;s choice in localStorage and respects prefers-color-scheme.</p>
+</a><a class="card" href="../copy-to-clipboard-button/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Copy to Clipboard</h2>
+  <p>One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers.</p>
+</a><a class="card" href="../back-to-top-button/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Back to Top Button</h2>
+  <p>Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

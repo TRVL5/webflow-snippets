@@ -1,0 +1,47 @@
+<button type="button" class="wf-copy-btn" data-copy="HELLO20">
+  Copy code: HELLO20
+</button>
+
+<style>
+.wf-copy-btn {
+  cursor: pointer;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #4353ff;
+  background: #4353ff;
+  color: #fff;
+  font: 500 14px/1.2 system-ui, sans-serif;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.wf-copy-btn:hover { opacity: 0.92; }
+.wf-copy-btn.is-copied { background: #16a34a; border-color: #16a34a; }
+</style>
+
+<script>
+(function () {
+  document.querySelectorAll('.wf-copy-btn[data-copy]').forEach((btn) => {
+    const original = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      btn.textContent = 'Copied!';
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    });
+  });
+})();
+</script>

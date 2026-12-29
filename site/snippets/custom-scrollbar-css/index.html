@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Custom Scrollbar CSS Snippet for Webflow (Chrome, Safari, Firefox) | Webflow Snippets</title>
+  <meta name="description" content="Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/custom-scrollbar-css/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Custom Scrollbar CSS Snippet for Webflow (Chrome, Safari, Firefox)" />
+  <meta property="og:description" content="Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/custom-scrollbar-css/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Custom Scrollbar CSS Snippet for Webflow (Chrome, Safari, Firefox)", "description": "Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.", "url": "https://webflow-snippets.pages.dev/snippets/custom-scrollbar-css/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-custom-scrollbar-css" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · CSS &amp; Styling</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed or Head Code</span>
+    <h1>Custom Scrollbar CSS for Webflow</h1>
+    <p>Replaces the default OS scrollbar with a slim, modern track and rounded thumb styled via CSS custom properties.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/custom-scrollbar-css.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/custom-scrollbar-css.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;style&gt;
+:root {
+  --sb-width: 8px;
+  --sb-track: #0f1117;
+  --sb-thumb: #3b4252;
+  --sb-thumb-hover: #4353ff;
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) var(--sb-track);
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: var(--sb-width);
+  height: var(--sb-width);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sb-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  border-radius: 999px;
+  border: 2px solid var(--sb-track);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sb-thumb-hover);
+}
+&lt;/style&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed or Head Code</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-custom-scrollbar-css" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Adjust --sb-width, --sb-track, --sb-thumb, and --sb-thumb-hover to match your palette.</li><li>Works in Chrome, Edge, Safari (WebKit pseudo-elements), and Firefox (scrollbar-color).</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=custom-scrollbar-css" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../lenis-smooth-scroll/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Lenis Smooth Scroll</h2>
+  <p>Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.</p>
+</a><a class="card" href="../infinite-marquee-loop/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Infinite Marquee</h2>
+  <p>Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support.</p>
+</a><a class="card" href="../dark-light-mode-toggle/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Dark / Light Toggle</h2>
+  <p>Add a dark and light mode switch to Webflow that remembers the visitor&#x27;s choice in localStorage and respects prefers-color-scheme.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

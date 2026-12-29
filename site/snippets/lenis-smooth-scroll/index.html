@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lenis Smooth Scroll Code for Webflow (Copy-Paste Snippet) | Webflow Snippets</title>
+  <meta name="description" content="Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/lenis-smooth-scroll/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Lenis Smooth Scroll Code for Webflow (Copy-Paste Snippet)" />
+  <meta property="og:description" content="Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/lenis-smooth-scroll/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lenis Smooth Scroll Code for Webflow (Copy-Paste Snippet)", "description": "Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.", "url": "https://webflow-snippets.pages.dev/snippets/lenis-smooth-scroll/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-lenis-smooth-scroll" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · Scroll &amp; Animation</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed or Footer Code</span>
+    <h1>Lenis Smooth Scroll for Webflow</h1>
+    <p>Initializes Lenis smooth scrolling with safe defaults, respects user reduced-motion preferences, and avoids breaking anchor links.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/lenis-smooth-scroll.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/lenis-smooth-scroll.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;script src=&quot;https://unpkg.com/lenis@1.1.18/dist/lenis.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(function () {
+  const prefersReduced = window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches;
+  if (prefersReduced || typeof Lenis === &#x27;undefined&#x27;) return;
+
+  const lenis = new Lenis({
+    duration: 1.1,
+    easing: (t) =&gt; Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    touchMultiplier: 1.5
+  });
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Ensure internal hash links scroll smoothly via Lenis
+  document.querySelectorAll(&#x27;a[href^=&quot;#&quot;]&#x27;).forEach((anchor) =&gt; {
+    anchor.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+      const target = anchor.getAttribute(&#x27;href&#x27;);
+      if (target &amp;&amp; target.length &gt; 1 &amp;&amp; document.querySelector(target)) {
+        e.preventDefault();
+        lenis.scrollTo(target);
+      }
+    });
+  });
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed or Footer Code</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-lenis-smooth-scroll" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Place this snippet in your page Footer code or inside a Code Embed element.</li><li>Automatically skips initialization when the visitor enables reduced motion in OS settings.</li><li>Uses pinned version 1.1.18 from unpkg CDN for predictable behavior.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=lenis-smooth-scroll" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../infinite-marquee-loop/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Infinite Marquee</h2>
+  <p>Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support.</p>
+</a><a class="card" href="../typewriter-text-effect/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Typewriter Effect</h2>
+  <p>Lightweight vanilla JS typing animation that cycles through hero phrases in Webflow without external dependencies.</p>
+</a><a class="card" href="../custom-scrollbar-css/">
+  <div class="card-meta"><span class="pill">CSS &amp; Styling</span></div>
+  <h2>Custom Scrollbar</h2>
+  <p>Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

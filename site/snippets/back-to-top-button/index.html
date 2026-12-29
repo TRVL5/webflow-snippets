@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webflow Back to Top Button Snippet (Auto-Show on Scroll) | Webflow Snippets</title>
+  <meta name="description" content="Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/back-to-top-button/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Webflow Back to Top Button Snippet (Auto-Show on Scroll)" />
+  <meta property="og:description" content="Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/back-to-top-button/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Webflow Back to Top Button Snippet (Auto-Show on Scroll)", "description": "Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top.", "url": "https://webflow-snippets.pages.dev/snippets/back-to-top-button/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-back-to-top-button" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · UI &amp; Interactive</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed</span>
+    <h1>Smooth Back to Top Button</h1>
+    <p>Minimal floating action button that appears only after scrolling down.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/back-to-top-button.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/back-to-top-button.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;button type=&quot;button&quot; id=&quot;wf-btt&quot; class=&quot;wf-btt&quot; aria-label=&quot;Back to top&quot;&gt;↑&lt;/button&gt;
+
+&lt;style&gt;
+.wf-btt {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: #111827;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 999;
+}
+.wf-btt.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+&lt;/style&gt;
+
+&lt;script&gt;
+(function () {
+  const SHOW_AFTER = 400;
+  const btn = document.getElementById(&#x27;wf-btt&#x27;);
+  if (!btn) return;
+
+  window.addEventListener(&#x27;scroll&#x27;, () =&gt; {
+    btn.classList.toggle(&#x27;is-visible&#x27;, window.scrollY &gt; SHOW_AFTER);
+  }, { passive: true });
+
+  btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+    window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });
+  });
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-back-to-top-button" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Customize SHOW_AFTER (in pixels) to decide when the button appears.</li><li>Accessible aria-label and keyboard focus support included.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=back-to-top-button" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../dark-light-mode-toggle/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Dark / Light Toggle</h2>
+  <p>Add a dark and light mode switch to Webflow that remembers the visitor&#x27;s choice in localStorage and respects prefers-color-scheme.</p>
+</a><a class="card" href="../copy-to-clipboard-button/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Copy to Clipboard</h2>
+  <p>One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers.</p>
+</a><a class="card" href="../reading-progress-bar/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Reading Progress Bar</h2>
+  <p>Add a thin fixed progress bar at the top of Webflow CMS blog posts that tracks scroll depth smoothly.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

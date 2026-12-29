@@ -1,0 +1,54 @@
+<style>
+:root {
+  --surface-bg: #ffffff;
+  --surface-text: #111827;
+}
+
+[data-theme="dark"] {
+  --surface-bg: #0f1117;
+  --surface-text: #f3f4f6;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--surface-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wf-theme-btn {
+  cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font: inherit;
+}
+</style>
+
+<button type="button" class="wf-theme-btn" data-theme-toggle aria-label="Toggle color theme">
+  Switch theme
+</button>
+
+<script>
+(function () {
+  const KEY = 'wf-color-theme';
+  const root = document.documentElement;
+
+  function apply(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem(KEY, theme);
+  }
+
+  const saved = localStorage.getItem(KEY);
+  const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  apply(initial);
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      apply(next);
+    });
+  });
+})();
+</script>

@@ -1,0 +1,64 @@
+<div class="wf-calc" id="wf-calc">
+  <label class="wf-calc-row">
+    <span>Pages: <strong data-pages-out>5</strong></span>
+    <input type="range" min="1" max="20" value="5" data-pages />
+  </label>
+  <label class="wf-calc-check">
+    <input type="checkbox" data-addon="600" /> CMS Setup (+$600)
+  </label>
+  <label class="wf-calc-check">
+    <input type="checkbox" data-addon="450" /> Custom Animations (+$450)
+  </label>
+  <div class="wf-calc-total">
+    Estimated total: <strong data-total>$2,500</strong>
+  </div>
+</div>
+
+<style>
+.wf-calc {
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #141821;
+  color: #f3f4f6;
+  border: 1px solid rgba(255,255,255,0.12);
+  font: 14px/1.5 system-ui, sans-serif;
+  display: grid;
+  gap: 14px;
+}
+.wf-calc-row { display: grid; gap: 6px; }
+.wf-calc-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.wf-calc-total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+.wf-calc input[type="range"] { accent-color: #4353ff; width: 100%; }
+</style>
+
+<script>
+(function () {
+  const root = document.getElementById('wf-calc');
+  if (!root) return;
+  const RATE_PER_PAGE = 500;
+  const slider = root.querySelector('[data-pages]');
+  const out = root.querySelector('[data-pages-out]');
+  const totalEl = root.querySelector('[data-total]');
+  const addons = root.querySelectorAll('[data-addon]');
+
+  function recalc() {
+    const pages = Number(slider.value) || 1;
+    let total = pages * RATE_PER_PAGE;
+    addons.forEach((box) => {
+      if (box.checked) total += Number(box.getAttribute('data-addon')) || 0;
+    });
+    out.textContent = String(pages);
+    totalEl.textContent = '$' + total.toLocaleString('en-US');
+  }
+  slider.addEventListener('input', recalc);
+  addons.forEach((box) => box.addEventListener('change', recalc));
+  recalc();
+})();
+</script>

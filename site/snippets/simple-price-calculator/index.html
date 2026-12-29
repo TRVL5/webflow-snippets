@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Interactive Price Calculator for Webflow (HTML/CSS/JS Embed) | Webflow Snippets</title>
+  <meta name="description" content="Self-contained pricing/estimate calculator widget for Webflow agencies and freelancers. Scoped styles avoid collisions with Webflow classes." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/simple-price-calculator/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Simple Interactive Price Calculator for Webflow (HTML/CSS/JS Embed)" />
+  <meta property="og:description" content="Self-contained pricing/estimate calculator widget for Webflow agencies and freelancers. Scoped styles avoid collisions with Webflow classes." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/simple-price-calculator/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Simple Interactive Price Calculator for Webflow (HTML/CSS/JS Embed)", "description": "Self-contained pricing/estimate calculator widget for Webflow agencies and freelancers. Scoped styles avoid collisions with Webflow classes.", "url": "https://webflow-snippets.pages.dev/snippets/simple-price-calculator/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-simple-price-calculator" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · Widgets</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed</span>
+    <h1>Interactive Project Cost Calculator</h1>
+    <p>Reusable HTML/CSS/JS estimator with page slider, CMS/animation add-ons, and instant total.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/simple-price-calculator.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/simple-price-calculator.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;div class=&quot;wf-calc&quot; id=&quot;wf-calc&quot;&gt;
+  &lt;label class=&quot;wf-calc-row&quot;&gt;
+    &lt;span&gt;Pages: &lt;strong data-pages-out&gt;5&lt;/strong&gt;&lt;/span&gt;
+    &lt;input type=&quot;range&quot; min=&quot;1&quot; max=&quot;20&quot; value=&quot;5&quot; data-pages /&gt;
+  &lt;/label&gt;
+  &lt;label class=&quot;wf-calc-check&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; data-addon=&quot;600&quot; /&gt; CMS Setup (+$600)
+  &lt;/label&gt;
+  &lt;label class=&quot;wf-calc-check&quot;&gt;
+    &lt;input type=&quot;checkbox&quot; data-addon=&quot;450&quot; /&gt; Custom Animations (+$450)
+  &lt;/label&gt;
+  &lt;div class=&quot;wf-calc-total&quot;&gt;
+    Estimated total: &lt;strong data-total&gt;$2,500&lt;/strong&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.wf-calc {
+  max-width: 420px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #141821;
+  color: #f3f4f6;
+  border: 1px solid rgba(255,255,255,0.12);
+  font: 14px/1.5 system-ui, sans-serif;
+  display: grid;
+  gap: 14px;
+}
+.wf-calc-row { display: grid; gap: 6px; }
+.wf-calc-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.wf-calc-total {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+.wf-calc input[type=&quot;range&quot;] { accent-color: #4353ff; width: 100%; }
+&lt;/style&gt;
+
+&lt;script&gt;
+(function () {
+  const root = document.getElementById(&#x27;wf-calc&#x27;);
+  if (!root) return;
+  const RATE_PER_PAGE = 500;
+  const slider = root.querySelector(&#x27;[data-pages]&#x27;);
+  const out = root.querySelector(&#x27;[data-pages-out]&#x27;);
+  const totalEl = root.querySelector(&#x27;[data-total]&#x27;);
+  const addons = root.querySelectorAll(&#x27;[data-addon]&#x27;);
+
+  function recalc() {
+    const pages = Number(slider.value) || 1;
+    let total = pages * RATE_PER_PAGE;
+    addons.forEach((box) =&gt; {
+      if (box.checked) total += Number(box.getAttribute(&#x27;data-addon&#x27;)) || 0;
+    });
+    out.textContent = String(pages);
+    totalEl.textContent = &#x27;$&#x27; + total.toLocaleString(&#x27;en-US&#x27;);
+  }
+  slider.addEventListener(&#x27;input&#x27;, recalc);
+  addons.forEach((box) =&gt; box.addEventListener(&#x27;change&#x27;, recalc));
+  recalc();
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-simple-price-calculator" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>All styles use the .wf-calc-* prefix so they never clash with your Webflow classes.</li><li>Wrap the Embed element in a Webflow Component to reuse it across landing pages.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=simple-price-calculator" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../lenis-smooth-scroll/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Lenis Smooth Scroll</h2>
+  <p>Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.</p>
+</a><a class="card" href="../custom-scrollbar-css/">
+  <div class="card-meta"><span class="pill">CSS &amp; Styling</span></div>
+  <h2>Custom Scrollbar</h2>
+  <p>Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.</p>
+</a><a class="card" href="../infinite-marquee-loop/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Infinite Marquee</h2>
+  <p>Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

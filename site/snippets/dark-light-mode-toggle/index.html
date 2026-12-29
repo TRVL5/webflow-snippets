@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webflow Dark / Light Mode Toggle Code (Saves Preference) | Webflow Snippets</title>
+  <meta name="description" content="Add a dark and light mode switch to Webflow that remembers the visitor&#x27;s choice in localStorage and respects prefers-color-scheme." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/dark-light-mode-toggle/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Webflow Dark / Light Mode Toggle Code (Saves Preference)" />
+  <meta property="og:description" content="Add a dark and light mode switch to Webflow that remembers the visitor&#x27;s choice in localStorage and respects prefers-color-scheme." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/dark-light-mode-toggle/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Webflow Dark / Light Mode Toggle Code (Saves Preference)", "description": "Add a dark and light mode switch to Webflow that remembers the visitor's choice in localStorage and respects prefers-color-scheme.", "url": "https://webflow-snippets.pages.dev/snippets/dark-light-mode-toggle/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-dark-light-mode-toggle" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · UI &amp; Interactive</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed</span>
+    <h1>Dark / Light Mode Toggle with localStorage</h1>
+    <p>Self-contained theme toggle using CSS variables on [data-theme] with instant persistence via localStorage.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/dark-light-mode-toggle.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/dark-light-mode-toggle.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;style&gt;
+:root {
+  --surface-bg: #ffffff;
+  --surface-text: #111827;
+}
+
+[data-theme=&quot;dark&quot;] {
+  --surface-bg: #0f1117;
+  --surface-text: #f3f4f6;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--surface-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wf-theme-btn {
+  cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  background: transparent;
+  color: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font: inherit;
+}
+&lt;/style&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;wf-theme-btn&quot; data-theme-toggle aria-label=&quot;Toggle color theme&quot;&gt;
+  Switch theme
+&lt;/button&gt;
+
+&lt;script&gt;
+(function () {
+  const KEY = &#x27;wf-color-theme&#x27;;
+  const root = document.documentElement;
+
+  function apply(theme) {
+    root.setAttribute(&#x27;data-theme&#x27;, theme);
+    localStorage.setItem(KEY, theme);
+  }
+
+  const saved = localStorage.getItem(KEY);
+  const initial = saved || (window.matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;).matches ? &#x27;dark&#x27; : &#x27;light&#x27;);
+  apply(initial);
+
+  document.querySelectorAll(&#x27;[data-theme-toggle]&#x27;).forEach((btn) =&gt; {
+    btn.addEventListener(&#x27;click&#x27;, () =&gt; {
+      const next = root.getAttribute(&#x27;data-theme&#x27;) === &#x27;dark&#x27; ? &#x27;light&#x27; : &#x27;dark&#x27;;
+      apply(next);
+    });
+  });
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-dark-light-mode-toggle" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Give any Webflow button the attribute data-theme-toggle to wire it up automatically.</li><li>Map your own colors under :root and [data-theme=&quot;dark&quot;] variables.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=dark-light-mode-toggle" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../copy-to-clipboard-button/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Copy to Clipboard</h2>
+  <p>One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers.</p>
+</a><a class="card" href="../back-to-top-button/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Back to Top Button</h2>
+  <p>Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top.</p>
+</a><a class="card" href="../reading-progress-bar/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Reading Progress Bar</h2>
+  <p>Add a thin fixed progress bar at the top of Webflow CMS blog posts that tracks scroll depth smoothly.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

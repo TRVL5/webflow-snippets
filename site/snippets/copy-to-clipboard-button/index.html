@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webflow Copy to Clipboard Button Snippet (With Copied State) | Webflow Snippets</title>
+  <meta name="description" content="One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/copy-to-clipboard-button/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Webflow Copy to Clipboard Button Snippet (With Copied State)" />
+  <meta property="og:description" content="One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/copy-to-clipboard-button/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Webflow Copy to Clipboard Button Snippet (With Copied State)", "description": "One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers.", "url": "https://webflow-snippets.pages.dev/snippets/copy-to-clipboard-button/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-copy-to-clipboard-button" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · UI &amp; Interactive</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed</span>
+    <h1>Copy to Clipboard Button with Feedback</h1>
+    <p>Copies any string from data-copy into the clipboard and temporarily changes button text to Copied!</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/copy-to-clipboard-button.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/copy-to-clipboard-button.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;button type=&quot;button&quot; class=&quot;wf-copy-btn&quot; data-copy=&quot;HELLO20&quot;&gt;
+  Copy code: HELLO20
+&lt;/button&gt;
+
+&lt;style&gt;
+.wf-copy-btn {
+  cursor: pointer;
+  padding: 0.6rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid #4353ff;
+  background: #4353ff;
+  color: #fff;
+  font: 500 14px/1.2 system-ui, sans-serif;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.wf-copy-btn:hover { opacity: 0.92; }
+.wf-copy-btn.is-copied { background: #16a34a; border-color: #16a34a; }
+&lt;/style&gt;
+
+&lt;script&gt;
+(function () {
+  document.querySelectorAll(&#x27;.wf-copy-btn[data-copy]&#x27;).forEach((btn) =&gt; {
+    const original = btn.textContent;
+    btn.addEventListener(&#x27;click&#x27;, async () =&gt; {
+      const value = btn.getAttribute(&#x27;data-copy&#x27;) || &#x27;&#x27;;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch (_) {
+        const ta = document.createElement(&#x27;textarea&#x27;);
+        ta.value = value;
+        ta.style.position = &#x27;fixed&#x27;;
+        ta.style.opacity = &#x27;0&#x27;;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand(&#x27;copy&#x27;);
+        ta.remove();
+      }
+      btn.textContent = &#x27;Copied!&#x27;;
+      btn.classList.add(&#x27;is-copied&#x27;);
+      setTimeout(() =&gt; {
+        btn.textContent = original;
+        btn.classList.remove(&#x27;is-copied&#x27;);
+      }, 1800);
+    });
+  });
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-copy-to-clipboard-button" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Change data-copy to the email, promo code, or link you want users to copy.</li><li>Works on HTTPS pages using navigator.clipboard with a safe textarea fallback.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=copy-to-clipboard-button" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../dark-light-mode-toggle/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Dark / Light Toggle</h2>
+  <p>Add a dark and light mode switch to Webflow that remembers the visitor&#x27;s choice in localStorage and respects prefers-color-scheme.</p>
+</a><a class="card" href="../back-to-top-button/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Back to Top Button</h2>
+  <p>Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top.</p>
+</a><a class="card" href="../reading-progress-bar/">
+  <div class="card-meta"><span class="pill">UI &amp; Interactive</span></div>
+  <h2>Reading Progress Bar</h2>
+  <p>Add a thin fixed progress bar at the top of Webflow CMS blog posts that tracks scroll depth smoothly.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

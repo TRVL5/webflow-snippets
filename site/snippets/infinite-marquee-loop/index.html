@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Infinite Marquee Loop CSS for Webflow (Pause on Hover) | Webflow Snippets</title>
+  <meta name="description" content="Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/infinite-marquee-loop/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Infinite Marquee Loop CSS for Webflow (Pause on Hover)" />
+  <meta property="og:description" content="Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/infinite-marquee-loop/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Infinite Marquee Loop CSS for Webflow (Pause on Hover)", "description": "Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support.", "url": "https://webflow-snippets.pages.dev/snippets/infinite-marquee-loop/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-infinite-marquee-loop" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · Scroll &amp; Animation</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed</span>
+    <h1>Infinite Marquee Loop (Pure CSS)</h1>
+    <p>Pure CSS continuous ticker that pauses smoothly on hover and includes subtle edge fade masks.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/infinite-marquee-loop.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/infinite-marquee-loop.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;style&gt;
+.wf-marquee {
+  --marquee-gap: 2.5rem;
+  --marquee-speed: 24s;
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: var(--marquee-gap);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.wf-marquee-track {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--marquee-gap);
+  min-width: 100%;
+  animation: wf-marquee-scroll var(--marquee-speed) linear infinite;
+}
+
+.wf-marquee:hover .wf-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes wf-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - var(--marquee-gap))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wf-marquee-track { animation: none; }
+}
+&lt;/style&gt;
+
+&lt;div class=&quot;wf-marquee&quot; aria-label=&quot;Partner logos&quot;&gt;
+  &lt;div class=&quot;wf-marquee-track&quot;&gt;
+    &lt;span&gt;Studio Alpha&lt;/span&gt;
+    &lt;span&gt;Cloudline&lt;/span&gt;
+    &lt;span&gt;Northstar&lt;/span&gt;
+    &lt;span&gt;Framecraft&lt;/span&gt;
+    &lt;span&gt;PixelBase&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;wf-marquee-track&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span&gt;Studio Alpha&lt;/span&gt;
+    &lt;span&gt;Cloudline&lt;/span&gt;
+    &lt;span&gt;Northstar&lt;/span&gt;
+    &lt;span&gt;Framecraft&lt;/span&gt;
+    &lt;span&gt;PixelBase&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-infinite-marquee-loop" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Duplicate the items inside .wf-marquee-track so the loop is seamless.</li><li>Change --marquee-speed (e.g., 18s or 35s) to control scroll speed.</li><li>Automatically pauses when the visitor prefers reduced motion.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=infinite-marquee-loop" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../lenis-smooth-scroll/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Lenis Smooth Scroll</h2>
+  <p>Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.</p>
+</a><a class="card" href="../typewriter-text-effect/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Typewriter Effect</h2>
+  <p>Lightweight vanilla JS typing animation that cycles through hero phrases in Webflow without external dependencies.</p>
+</a><a class="card" href="../custom-scrollbar-css/">
+  <div class="card-meta"><span class="pill">CSS &amp; Styling</span></div>
+  <h2>Custom Scrollbar</h2>
+  <p>Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

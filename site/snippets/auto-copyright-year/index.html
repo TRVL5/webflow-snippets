@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Webflow Auto-Update Copyright Year Snippet (Always Current) | Webflow Snippets</title>
+  <meta name="description" content="Never manually update the year in your Webflow footer again. Drop this tiny snippet into any text span with class .current-year." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/auto-copyright-year/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Webflow Auto-Update Copyright Year Snippet (Always Current)" />
+  <meta property="og:description" content="Never manually update the year in your Webflow footer again. Drop this tiny snippet into any text span with class .current-year." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/auto-copyright-year/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Webflow Auto-Update Copyright Year Snippet (Always Current)", "description": "Never manually update the year in your Webflow footer again. Drop this tiny snippet into any text span with class .current-year.", "url": "https://webflow-snippets.pages.dev/snippets/auto-copyright-year/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-auto-copyright-year" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · Utilities</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed or Footer Code</span>
+    <h1>Dynamic Auto-Updating Copyright Year</h1>
+    <p>Automatically writes the visitor&#x27;s current four-digit year into all .current-year elements.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/auto-copyright-year.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/auto-copyright-year.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">© &lt;span class=&quot;current-year&quot;&gt;2026&lt;/span&gt; Your Company. All rights reserved.
+
+&lt;script&gt;
+(function () {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll(&#x27;.current-year&#x27;).forEach((el) =&gt; {
+    el.textContent = year;
+  });
+})();
+&lt;/script&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed or Footer Code</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-auto-copyright-year" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Wrap the year in your Webflow footer in a Span with class current-year.</li><li>Also works standalone using the included span markup.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=auto-copyright-year" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../responsive-iframe-embed/">
+  <div class="card-meta"><span class="pill">Utilities</span></div>
+  <h2>Responsive Iframe</h2>
+  <p>Clean modern aspect-ratio wrapper for embedding YouTube, Figma, 3D apps, maps, or dashboards inside Webflow without breaking mobile layouts.</p>
+</a><a class="card" href="../lenis-smooth-scroll/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Lenis Smooth Scroll</h2>
+  <p>Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.</p>
+</a><a class="card" href="../custom-scrollbar-css/">
+  <div class="card-meta"><span class="pill">CSS &amp; Styling</span></div>
+  <h2>Custom Scrollbar</h2>
+  <p>Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

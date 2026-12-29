@@ -1,0 +1,196 @@
+[
+  {
+    "slug": "lenis-smooth-scroll",
+    "title": "Lenis Smooth Scroll for Webflow",
+    "short_title": "Lenis Smooth Scroll",
+    "category": "Scroll & Animation",
+    "tags": ["lenis", "smooth scroll", "animation", "js"],
+    "placement": "Code Embed or Footer Code",
+    "seo_title": "Lenis Smooth Scroll Code for Webflow (Copy-Paste Snippet)",
+    "description": "Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.",
+    "summary": "Initializes Lenis smooth scrolling with safe defaults, respects user reduced-motion preferences, and avoids breaking anchor links.",
+    "notes": [
+      "Place this snippet in your page Footer code or inside a Code Embed element.",
+      "Automatically skips initialization when the visitor enables reduced motion in OS settings.",
+      "Uses pinned version 1.1.18 from unpkg CDN for predictable behavior."
+    ],
+    "code": "<script src=\"https://unpkg.com/lenis@1.1.18/dist/lenis.min.js\"></script>\n<script>\n(function () {\n  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n  if (prefersReduced || typeof Lenis === 'undefined') return;\n\n  const lenis = new Lenis({\n    duration: 1.1,\n    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),\n    smoothWheel: true,\n    touchMultiplier: 1.5\n  });\n\n  function raf(time) {\n    lenis.raf(time);\n    requestAnimationFrame(raf);\n  }\n  requestAnimationFrame(raf);\n\n  // Ensure internal hash links scroll smoothly via Lenis\n  document.querySelectorAll('a[href^=\"#\"]').forEach((anchor) => {\n    anchor.addEventListener('click', (e) => {\n      const target = anchor.getAttribute('href');\n      if (target && target.length > 1 && document.querySelector(target)) {\n        e.preventDefault();\n        lenis.scrollTo(target);\n      }\n    });\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "custom-scrollbar-css",
+    "title": "Custom Scrollbar CSS for Webflow",
+    "short_title": "Custom Scrollbar",
+    "category": "CSS & Styling",
+    "tags": ["scrollbar", "css", "styling", "webkit"],
+    "placement": "Code Embed or Head Code",
+    "seo_title": "Custom Scrollbar CSS Snippet for Webflow (Chrome, Safari, Firefox)",
+    "description": "Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.",
+    "summary": "Replaces the default OS scrollbar with a slim, modern track and rounded thumb styled via CSS custom properties.",
+    "notes": [
+      "Adjust --sb-width, --sb-track, --sb-thumb, and --sb-thumb-hover to match your palette.",
+      "Works in Chrome, Edge, Safari (WebKit pseudo-elements), and Firefox (scrollbar-color)."
+    ],
+    "code": "<style>\n:root {\n  --sb-width: 8px;\n  --sb-track: #0f1117;\n  --sb-thumb: #3b4252;\n  --sb-thumb-hover: #4353ff;\n}\n\n/* Firefox */\nhtml {\n  scrollbar-width: thin;\n  scrollbar-color: var(--sb-thumb) var(--sb-track);\n}\n\n/* Chrome, Edge, Safari */\n::-webkit-scrollbar {\n  width: var(--sb-width);\n  height: var(--sb-width);\n}\n\n::-webkit-scrollbar-track {\n  background: var(--sb-track);\n}\n\n::-webkit-scrollbar-thumb {\n  background: var(--sb-thumb);\n  border-radius: 999px;\n  border: 2px solid var(--sb-track);\n}\n\n::-webkit-scrollbar-thumb:hover {\n  background: var(--sb-thumb-hover);\n}\n</style>"
+  },
+  {
+    "slug": "infinite-marquee-loop",
+    "title": "Infinite Marquee Loop (Pure CSS)",
+    "short_title": "Infinite Marquee",
+    "category": "Scroll & Animation",
+    "tags": ["marquee", "ticker", "logo wall", "css", "animation"],
+    "placement": "Code Embed",
+    "seo_title": "Infinite Marquee Loop CSS for Webflow (Pause on Hover)",
+    "description": "Zero-JavaScript infinite horizontal marquee for Webflow logo walls and announcements. Smooth GPU animation with pause on hover and reduced-motion support.",
+    "summary": "Pure CSS continuous ticker that pauses smoothly on hover and includes subtle edge fade masks.",
+    "notes": [
+      "Duplicate the items inside .wf-marquee-track so the loop is seamless.",
+      "Change --marquee-speed (e.g., 18s or 35s) to control scroll speed.",
+      "Automatically pauses when the visitor prefers reduced motion."
+    ],
+    "code": "<style>\n.wf-marquee {\n  --marquee-gap: 2.5rem;\n  --marquee-speed: 24s;\n  display: flex;\n  overflow: hidden;\n  user-select: none;\n  gap: var(--marquee-gap);\n  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);\n  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);\n}\n\n.wf-marquee-track {\n  flex-shrink: 0;\n  display: flex;\n  align-items: center;\n  justify-content: space-around;\n  gap: var(--marquee-gap);\n  min-width: 100%;\n  animation: wf-marquee-scroll var(--marquee-speed) linear infinite;\n}\n\n.wf-marquee:hover .wf-marquee-track {\n  animation-play-state: paused;\n}\n\n@keyframes wf-marquee-scroll {\n  from { transform: translateX(0); }\n  to { transform: translateX(calc(-100% - var(--marquee-gap))); }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .wf-marquee-track { animation: none; }\n}\n</style>\n\n<div class=\"wf-marquee\" aria-label=\"Partner logos\">\n  <div class=\"wf-marquee-track\">\n    <span>Studio Alpha</span>\n    <span>Cloudline</span>\n    <span>Northstar</span>\n    <span>Framecraft</span>\n    <span>PixelBase</span>\n  </div>\n  <div class=\"wf-marquee-track\" aria-hidden=\"true\">\n    <span>Studio Alpha</span>\n    <span>Cloudline</span>\n    <span>Northstar</span>\n    <span>Framecraft</span>\n    <span>PixelBase</span>\n  </div>\n</div>"
+  },
+  {
+    "slug": "dark-light-mode-toggle",
+    "title": "Dark / Light Mode Toggle with localStorage",
+    "short_title": "Dark / Light Toggle",
+    "category": "UI & Interactive",
+    "tags": ["dark mode", "theme", "toggle", "localstorage", "js", "css"],
+    "placement": "Code Embed",
+    "seo_title": "Webflow Dark / Light Mode Toggle Code (Saves Preference)",
+    "description": "Add a dark and light mode switch to Webflow that remembers the visitor's choice in localStorage and respects prefers-color-scheme.",
+    "summary": "Self-contained theme toggle using CSS variables on [data-theme] with instant persistence via localStorage.",
+    "notes": [
+      "Give any Webflow button the attribute data-theme-toggle to wire it up automatically.",
+      "Map your own colors under :root and [data-theme=\"dark\"] variables."
+    ],
+    "code": "<style>\n:root {\n  --surface-bg: #ffffff;\n  --surface-text: #111827;\n}\n\n[data-theme=\"dark\"] {\n  --surface-bg: #0f1117;\n  --surface-text: #f3f4f6;\n}\n\nbody {\n  background-color: var(--surface-bg);\n  color: var(--surface-text);\n  transition: background-color 0.2s ease, color 0.2s ease;\n}\n\n.wf-theme-btn {\n  cursor: pointer;\n  border: 1px solid rgba(128, 128, 128, 0.3);\n  background: transparent;\n  color: inherit;\n  padding: 0.45rem 0.9rem;\n  border-radius: 999px;\n  font: inherit;\n}\n</style>\n\n<button type=\"button\" class=\"wf-theme-btn\" data-theme-toggle aria-label=\"Toggle color theme\">\n  Switch theme\n</button>\n\n<script>\n(function () {\n  const KEY = 'wf-color-theme';\n  const root = document.documentElement;\n\n  function apply(theme) {\n    root.setAttribute('data-theme', theme);\n    localStorage.setItem(KEY, theme);\n  }\n\n  const saved = localStorage.getItem(KEY);\n  const initial = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');\n  apply(initial);\n\n  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {\n    btn.addEventListener('click', () => {\n      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';\n      apply(next);\n    });\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "copy-to-clipboard-button",
+    "title": "Copy to Clipboard Button with Feedback",
+    "short_title": "Copy to Clipboard",
+    "category": "UI & Interactive",
+    "tags": ["clipboard", "copy button", "promo code", "js"],
+    "placement": "Code Embed",
+    "seo_title": "Webflow Copy to Clipboard Button Snippet (With Copied State)",
+    "description": "One-click copy button for promo codes, emails, or referral links in Webflow with visual feedback and fallback for older browsers.",
+    "summary": "Copies any string from data-copy into the clipboard and temporarily changes button text to Copied!",
+    "notes": [
+      "Change data-copy to the email, promo code, or link you want users to copy.",
+      "Works on HTTPS pages using navigator.clipboard with a safe textarea fallback."
+    ],
+    "code": "<button type=\"button\" class=\"wf-copy-btn\" data-copy=\"HELLO20\">\n  Copy code: HELLO20\n</button>\n\n<style>\n.wf-copy-btn {\n  cursor: pointer;\n  padding: 0.6rem 1.1rem;\n  border-radius: 8px;\n  border: 1px solid #4353ff;\n  background: #4353ff;\n  color: #fff;\n  font: 500 14px/1.2 system-ui, sans-serif;\n  transition: opacity 0.15s ease, transform 0.15s ease;\n}\n.wf-copy-btn:hover { opacity: 0.92; }\n.wf-copy-btn.is-copied { background: #16a34a; border-color: #16a34a; }\n</style>\n\n<script>\n(function () {\n  document.querySelectorAll('.wf-copy-btn[data-copy]').forEach((btn) => {\n    const original = btn.textContent;\n    btn.addEventListener('click', async () => {\n      const value = btn.getAttribute('data-copy') || '';\n      try {\n        await navigator.clipboard.writeText(value);\n      } catch (_) {\n        const ta = document.createElement('textarea');\n        ta.value = value;\n        ta.style.position = 'fixed';\n        ta.style.opacity = '0';\n        document.body.appendChild(ta);\n        ta.select();\n        document.execCommand('copy');\n        ta.remove();\n      }\n      btn.textContent = 'Copied!';\n      btn.classList.add('is-copied');\n      setTimeout(() => {\n        btn.textContent = original;\n        btn.classList.remove('is-copied');\n      }, 1800);\n    });\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "back-to-top-button",
+    "title": "Smooth Back to Top Button",
+    "short_title": "Back to Top Button",
+    "category": "UI & Interactive",
+    "tags": ["scroll to top", "button", "ux", "js"],
+    "placement": "Code Embed",
+    "seo_title": "Webflow Back to Top Button Snippet (Auto-Show on Scroll)",
+    "description": "Floating back-to-top button for Webflow that stays hidden at the top, fades in after scrolling 400px, and smoothly returns users to the top.",
+    "summary": "Minimal floating action button that appears only after scrolling down.",
+    "notes": [
+      "Customize SHOW_AFTER (in pixels) to decide when the button appears.",
+      "Accessible aria-label and keyboard focus support included."
+    ],
+    "code": "<button type=\"button\" id=\"wf-btt\" class=\"wf-btt\" aria-label=\"Back to top\">↑</button>\n\n<style>\n.wf-btt {\n  position: fixed;\n  right: 24px;\n  bottom: 24px;\n  width: 44px;\n  height: 44px;\n  border-radius: 50%;\n  border: 1px solid rgba(255,255,255,0.16);\n  background: #111827;\n  color: #fff;\n  font-size: 18px;\n  cursor: pointer;\n  opacity: 0;\n  pointer-events: none;\n  transform: translateY(10px);\n  transition: opacity 0.2s ease, transform 0.2s ease;\n  z-index: 999;\n}\n.wf-btt.is-visible {\n  opacity: 1;\n  pointer-events: auto;\n  transform: translateY(0);\n}\n</style>\n\n<script>\n(function () {\n  const SHOW_AFTER = 400;\n  const btn = document.getElementById('wf-btt');\n  if (!btn) return;\n\n  window.addEventListener('scroll', () => {\n    btn.classList.toggle('is-visible', window.scrollY > SHOW_AFTER);\n  }, { passive: true });\n\n  btn.addEventListener('click', () => {\n    window.scrollTo({ top: 0, behavior: 'smooth' });\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "typewriter-text-effect",
+    "title": "Typewriter Text Effect (Vanilla JS)",
+    "short_title": "Typewriter Effect",
+    "category": "Scroll & Animation",
+    "tags": ["typewriter", "hero text", "typing animation", "js"],
+    "placement": "Code Embed",
+    "seo_title": "Webflow Typewriter Text Effect (No Libraries, Copy-Paste)",
+    "description": "Lightweight vanilla JS typing animation that cycles through hero phrases in Webflow without external dependencies.",
+    "summary": "Zero-dependency rotating headline effect with blinking CSS cursor and reduced-motion fallback.",
+    "notes": [
+      "Edit the phrases inside data-words as a valid JSON array.",
+      "Falls back cleanly to the first static word when reduced motion is enabled."
+    ],
+    "code": "<span class=\"wf-typewriter\" data-words='[\"faster\", \"cleaner\", \"without friction\"]'>faster</span>\n\n<style>\n.wf-typewriter {\n  border-right: 2px solid currentColor;\n  padding-right: 4px;\n  animation: wf-blink 0.9s step-end infinite;\n}\n@keyframes wf-blink {\n  50% { border-color: transparent; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .wf-typewriter { animation: none; border-right: none; }\n}\n</style>\n\n<script>\n(function () {\n  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n\n  document.querySelectorAll('.wf-typewriter[data-words]').forEach((el) => {\n    let words = [];\n    try { words = JSON.parse(el.getAttribute('data-words') || '[]'); } catch (_) {}\n    if (!words.length) return;\n\n    let w = 0, c = words[0].length, deleting = true;\n    function tick() {\n      const word = words[w];\n      c += deleting ? -1 : 1;\n      el.textContent = word.slice(0, c);\n      let delay = deleting ? 45 : 85;\n      if (!deleting && c === word.length) {\n        deleting = true;\n        delay = 1400;\n      } else if (deleting && c === 0) {\n        deleting = false;\n        w = (w + 1) % words.length;\n        delay = 350;\n      }\n      setTimeout(tick, delay);\n    }\n    setTimeout(tick, 1400);\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "reading-progress-bar",
+    "title": "Reading Progress Bar on Scroll",
+    "short_title": "Reading Progress Bar",
+    "category": "UI & Interactive",
+    "tags": ["progress bar", "blog", "scroll", "js"],
+    "placement": "Code Embed or Footer Code",
+    "seo_title": "Webflow Reading Progress Bar Snippet (Blog Posts & Long Pages)",
+    "description": "Add a thin fixed progress bar at the top of Webflow CMS blog posts that tracks scroll depth smoothly.",
+    "summary": "Uses transform: scaleX() for 60fps scroll tracking with zero layout thrashing.",
+    "notes": [
+      "Change background color or height in .wf-progress-bar to match your brand.",
+      "Works on static pages and Webflow CMS blog templates."
+    ],
+    "code": "<div class=\"wf-progress-bar\" id=\"wf-progress-bar\" aria-hidden=\"true\"></div>\n\n<style>\n.wf-progress-bar {\n  position: fixed;\n  top: 0;\n  left: 0;\n  width: 100%;\n  height: 3px;\n  background: #4353ff;\n  transform-origin: left center;\n  transform: scaleX(0);\n  z-index: 9999;\n  pointer-events: none;\n}\n</style>\n\n<script>\n(function () {\n  const bar = document.getElementById('wf-progress-bar');\n  if (!bar) return;\n\n  function update() {\n    const scrollable = document.documentElement.scrollHeight - window.innerHeight;\n    const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;\n    bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';\n  }\n  window.addEventListener('scroll', update, { passive: true });\n  window.addEventListener('resize', update, { passive: true });\n  update();\n})();\n</script>"
+  },
+  {
+    "slug": "auto-copyright-year",
+    "title": "Dynamic Auto-Updating Copyright Year",
+    "short_title": "Auto Copyright Year",
+    "category": "Utilities",
+    "tags": ["copyright", "year", "footer", "js"],
+    "placement": "Code Embed or Footer Code",
+    "seo_title": "Webflow Auto-Update Copyright Year Snippet (Always Current)",
+    "description": "Never manually update the year in your Webflow footer again. Drop this tiny snippet into any text span with class .current-year.",
+    "summary": "Automatically writes the visitor's current four-digit year into all .current-year elements.",
+    "notes": [
+      "Wrap the year in your Webflow footer in a Span with class current-year.",
+      "Also works standalone using the included span markup."
+    ],
+    "code": "© <span class=\"current-year\">2026</span> Your Company. All rights reserved.\n\n<script>\n(function () {\n  const year = String(new Date().getFullYear());\n  document.querySelectorAll('.current-year').forEach((el) => {\n    el.textContent = year;\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "cookie-consent-banner",
+    "title": "Lightweight Cookie Notice Banner",
+    "short_title": "Cookie Notice Banner",
+    "category": "UI & Interactive",
+    "tags": ["cookie banner", "notice", "privacy", "localstorage", "js"],
+    "placement": "Code Embed or Footer Code",
+    "seo_title": "Lightweight Cookie Notice Banner Code for Webflow (No Bloat)",
+    "description": "Minimal, responsive cookie notice banner for Webflow that stores consent in localStorage and stays lightweight without heavy third-party scripts.",
+    "summary": "Clean dark floating notice bar with Accept and Decline buttons and localStorage persistence.",
+    "notes": [
+      "Replace /privacy with your real Privacy Policy URL.",
+      "For strict GDPR/CCPA script gating, connect your analytics loader to the saved choice in localStorage."
+    ],
+    "code": "<div class=\"wf-cookie\" id=\"wf-cookie\" role=\"dialog\" aria-label=\"Cookie notice\" hidden>\n  <p>We use essential cookies to keep this site working smoothly. <a href=\"/privacy\">Learn more</a>.</p>\n  <div class=\"wf-cookie-actions\">\n    <button type=\"button\" data-consent=\"declined\">Decline</button>\n    <button type=\"button\" data-consent=\"accepted\" class=\"is-primary\">Accept</button>\n  </div>\n</div>\n\n<style>\n.wf-cookie {\n  position: fixed;\n  left: 20px;\n  right: 20px;\n  bottom: 20px;\n  max-width: 560px;\n  margin: 0 auto;\n  padding: 16px 18px;\n  border-radius: 12px;\n  background: #111827;\n  color: #f3f4f6;\n  border: 1px solid rgba(255,255,255,0.12);\n  box-shadow: 0 12px 32px rgba(0,0,0,0.35);\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  font: 14px/1.45 system-ui, sans-serif;\n  z-index: 9998;\n}\n.wf-cookie[hidden] { display: none; }\n.wf-cookie p { margin: 0; flex: 1 1 260px; }\n.wf-cookie a { color: #93c5fd; }\n.wf-cookie-actions { display: flex; gap: 8px; }\n.wf-cookie button {\n  cursor: pointer;\n  border-radius: 8px;\n  border: 1px solid rgba(255,255,255,0.2);\n  background: transparent;\n  color: #f3f4f6;\n  padding: 7px 14px;\n  font: 500 13px/1 system-ui, sans-serif;\n}\n.wf-cookie button.is-primary {\n  background: #4353ff;\n  border-color: #4353ff;\n}\n</style>\n\n<script>\n(function () {\n  const KEY = 'wf-cookie-consent';\n  const banner = document.getElementById('wf-cookie');\n  if (!banner || localStorage.getItem(KEY)) return;\n\n  banner.hidden = false;\n  banner.querySelectorAll('[data-consent]').forEach((btn) => {\n    btn.addEventListener('click', () => {\n      localStorage.setItem(KEY, btn.getAttribute('data-consent'));\n      banner.hidden = true;\n    });\n  });\n})();\n</script>"
+  },
+  {
+    "slug": "simple-price-calculator",
+    "title": "Interactive Project Cost Calculator",
+    "short_title": "Cost Calculator",
+    "category": "Widgets",
+    "tags": ["calculator", "pricing", "widget", "html", "css", "js"],
+    "placement": "Code Embed",
+    "seo_title": "Simple Interactive Price Calculator for Webflow (HTML/CSS/JS Embed)",
+    "description": "Self-contained pricing/estimate calculator widget for Webflow agencies and freelancers. Scoped styles avoid collisions with Webflow classes.",
+    "summary": "Reusable HTML/CSS/JS estimator with page slider, CMS/animation add-ons, and instant total.",
+    "notes": [
+      "All styles use the .wf-calc-* prefix so they never clash with your Webflow classes.",
+      "Wrap the Embed element in a Webflow Component to reuse it across landing pages."
+    ],
+    "code": "<div class=\"wf-calc\" id=\"wf-calc\">\n  <label class=\"wf-calc-row\">\n    <span>Pages: <strong data-pages-out>5</strong></span>\n    <input type=\"range\" min=\"1\" max=\"20\" value=\"5\" data-pages />\n  </label>\n  <label class=\"wf-calc-check\">\n    <input type=\"checkbox\" data-addon=\"600\" /> CMS Setup (+$600)\n  </label>\n  <label class=\"wf-calc-check\">\n    <input type=\"checkbox\" data-addon=\"450\" /> Custom Animations (+$450)\n  </label>\n  <div class=\"wf-calc-total\">\n    Estimated total: <strong data-total>$2,500</strong>\n  </div>\n</div>\n\n<style>\n.wf-calc {\n  max-width: 420px;\n  padding: 20px;\n  border-radius: 14px;\n  background: #141821;\n  color: #f3f4f6;\n  border: 1px solid rgba(255,255,255,0.12);\n  font: 14px/1.5 system-ui, sans-serif;\n  display: grid;\n  gap: 14px;\n}\n.wf-calc-row { display: grid; gap: 6px; }\n.wf-calc-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }\n.wf-calc-total {\n  padding-top: 12px;\n  border-top: 1px solid rgba(255,255,255,0.12);\n  display: flex;\n  justify-content: space-between;\n  font-size: 16px;\n}\n.wf-calc input[type=\"range\"] { accent-color: #4353ff; width: 100%; }\n</style>\n\n<script>\n(function () {\n  const root = document.getElementById('wf-calc');\n  if (!root) return;\n  const RATE_PER_PAGE = 500;\n  const slider = root.querySelector('[data-pages]');\n  const out = root.querySelector('[data-pages-out]');\n  const totalEl = root.querySelector('[data-total]');\n  const addons = root.querySelectorAll('[data-addon]');\n\n  function recalc() {\n    const pages = Number(slider.value) || 1;\n    let total = pages * RATE_PER_PAGE;\n    addons.forEach((box) => {\n      if (box.checked) total += Number(box.getAttribute('data-addon')) || 0;\n    });\n    out.textContent = String(pages);\n    totalEl.textContent = '$' + total.toLocaleString('en-US');\n  }\n  slider.addEventListener('input', recalc);\n  addons.forEach((box) => box.addEventListener('change', recalc));\n  recalc();\n})();\n</script>"
+  },
+  {
+    "slug": "responsive-iframe-embed",
+    "title": "Responsive 16:9 / Custom Iframe Wrapper",
+    "short_title": "Responsive Iframe",
+    "category": "Utilities",
+    "tags": ["iframe", "embed", "responsive", "aspect-ratio", "css"],
+    "placement": "Code Embed",
+    "seo_title": "Responsive Iframe Embed CSS for Webflow (No Overflow Issues)",
+    "description": "Clean modern aspect-ratio wrapper for embedding YouTube, Figma, 3D apps, maps, or dashboards inside Webflow without breaking mobile layouts.",
+    "summary": "Uses CSS aspect-ratio and lazy loading for crisp responsive embeds across every breakpoint.",
+    "notes": [
+      "Replace the src URL with your YouTube, Figma, Loom, map, or externally hosted 3D app link.",
+      "Change aspect-ratio (e.g., 4 / 3, 1 / 1, or 16 / 10) to match your embed."
+    ],
+    "code": "<div class=\"wf-embed-frame\">\n  <iframe\n    src=\"https://example.com\"\n    title=\"Embedded content\"\n    loading=\"lazy\"\n    allowfullscreen\n    referrerpolicy=\"no-referrer-when-downgrade\"\n  ></iframe>\n</div>\n\n<style>\n.wf-embed-frame {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  border-radius: 12px;\n  overflow: hidden;\n  background: #0f1117;\n}\n.wf-embed-frame iframe {\n  width: 100%;\n  height: 100%;\n  border: 0;\n  display: block;\n}\n</style>"
+  }
+]

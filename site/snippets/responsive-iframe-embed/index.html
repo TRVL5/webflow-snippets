@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Responsive Iframe Embed CSS for Webflow (No Overflow Issues) | Webflow Snippets</title>
+  <meta name="description" content="Clean modern aspect-ratio wrapper for embedding YouTube, Figma, 3D apps, maps, or dashboards inside Webflow without breaking mobile layouts." />
+  <link rel="canonical" href="https://webflow-snippets.pages.dev/snippets/responsive-iframe-embed/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Responsive Iframe Embed CSS for Webflow (No Overflow Issues)" />
+  <meta property="og:description" content="Clean modern aspect-ratio wrapper for embedding YouTube, Figma, 3D apps, maps, or dashboards inside Webflow without breaking mobile layouts." />
+  <meta property="og:url" content="https://webflow-snippets.pages.dev/snippets/responsive-iframe-embed/" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Responsive Iframe Embed CSS for Webflow (No Overflow Issues)", "description": "Clean modern aspect-ratio wrapper for embedding YouTube, Figma, 3D apps, maps, or dashboards inside Webflow without breaking mobile layouts.", "url": "https://webflow-snippets.pages.dev/snippets/responsive-iframe-embed/", "author": {"@type": "Organization", "name": "TRVL5"}, "programmingLanguage": "HTML/CSS/JavaScript"}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="../../">
+      <span class="brand-badge">WF</span>
+      <span>Webflow Snippets</span>
+    </a>
+    <nav class="nav">
+      <a class="hide-sm" href="../../#snippets">Snippets</a>
+      <a class="hide-sm" href="../../#tools">Tools</a>
+      <a class="hide-sm" href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=header-responsive-iframe-embed" target="_blank" rel="noopener">WCPE Extension</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../../">← All snippets</a> · Utilities</div>
+  <section class="snippet-header">
+    <span class="pill">Code Embed</span>
+    <h1>Responsive 16:9 / Custom Iframe Wrapper</h1>
+    <p>Uses CSS aspect-ratio and lazy loading for crisp responsive embeds across every breakpoint.</p>
+  </section>
+
+  <div class="code-shell">
+    <div class="code-bar">
+      <span>snippets/responsive-iframe-embed.html · <a href="https://github.com/TRVL5/webflow-snippets/blob/main/snippets/responsive-iframe-embed.html" target="_blank" rel="noopener">View on GitHub</a></span>
+      <button type="button" class="btn" data-copy-target="snippet-code">Copy Code</button>
+    </div>
+    <pre><code id="snippet-code">&lt;div class=&quot;wf-embed-frame&quot;&gt;
+  &lt;iframe
+    src=&quot;https://example.com&quot;
+    title=&quot;Embedded content&quot;
+    loading=&quot;lazy&quot;
+    allowfullscreen
+    referrerpolicy=&quot;no-referrer-when-downgrade&quot;
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+.wf-embed-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f1117;
+}
+.wf-embed-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+&lt;/style&gt;</code></pre>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <h2>How to add it in Webflow</h2>
+      <ol>
+        <li>Copy the code above with the <strong>Copy Code</strong> button.</li>
+        <li>Open your project in <strong>Webflow Designer</strong>.</li>
+        <li>Paste it into <strong>Code Embed</strong> (or via the <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=steps-responsive-iframe-embed" target="_blank" rel="noopener">WCPE Side Panel</a> for syntax highlighting and saved snippets).</li>
+        <li>Publish your site to verify the live behavior.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>Notes &amp; customization</h2>
+      <ul><li>Replace the src URL with your YouTube, Figma, Loom, map, or externally hosted 3D app link.</li><li>Change aspect-ratio (e.g., 4 / 3, 1 / 1, or 16 / 10) to match your embed.</li></ul>
+    </div>
+  </div>
+
+  <section class="cta-banner">
+  <div>
+    <h3>Tired of editing code inside Webflow&#x27;s small modal?</h3>
+    <p>Use WCPE - Webflow Code Paste Embed in Chrome Side Panel: syntax highlighting (CodeMirror), autosave, reusable snippet library, and instant native Embed paste.</p>
+  </div>
+  <a class="btn" href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=responsive-iframe-embed" target="_blank" rel="noopener">Get WCPE for Chrome →</a>
+</section>
+
+  <section>
+    <h2>More Webflow snippets</h2>
+    <div class="related-grid"><a class="card" href="../auto-copyright-year/">
+  <div class="card-meta"><span class="pill">Utilities</span></div>
+  <h2>Auto Copyright Year</h2>
+  <p>Never manually update the year in your Webflow footer again. Drop this tiny snippet into any text span with class .current-year.</p>
+</a><a class="card" href="../lenis-smooth-scroll/">
+  <div class="card-meta"><span class="pill">Scroll &amp; Animation</span></div>
+  <h2>Lenis Smooth Scroll</h2>
+  <p>Add buttery inertial smooth scrolling to any Webflow site using Lenis via CDN in one copy-paste snippet. Respects prefers-reduced-motion.</p>
+</a><a class="card" href="../custom-scrollbar-css/">
+  <div class="card-meta"><span class="pill">CSS &amp; Styling</span></div>
+  <h2>Custom Scrollbar</h2>
+  <p>Style the browser scrollbar in Webflow with clean cross-browser CSS covering Chromium, Safari, and Firefox.</p>
+</a></div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-inner">
+    <span>Open-source collection maintained on <a href="https://github.com/TRVL5/webflow-snippets" target="_blank" rel="noopener">GitHub (MIT License)</a>.</span>
+    <span>Edit &amp; paste embeds faster with <a href="https://chromewebstore.google.com/detail/wcpe-webflow-code-paste-e/fghmhoahklmdjhmojpppjkjiicgpanlh?utm_source=webflow-snippets&utm_medium=site&utm_campaign=footer" target="_blank" rel="noopener">WCPE Side Panel</a>.</span>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
