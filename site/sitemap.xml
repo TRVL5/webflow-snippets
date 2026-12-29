@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://webflow-snippets.pages.dev/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/lenis-smooth-scroll/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/custom-scrollbar-css/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/infinite-marquee-loop/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/dark-light-mode-toggle/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/copy-to-clipboard-button/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/back-to-top-button/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/typewriter-text-effect/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/reading-progress-bar/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/auto-copyright-year/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/cookie-consent-banner/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/simple-price-calculator/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
-  <url><loc>https://webflow-snippets.pages.dev/snippets/responsive-iframe-embed/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/lenis-smooth-scroll/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/custom-scrollbar-css/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/infinite-marquee-loop/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/dark-light-mode-toggle/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/copy-to-clipboard-button/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/back-to-top-button/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/typewriter-text-effect/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/reading-progress-bar/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/auto-copyright-year/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/cookie-consent-banner/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/simple-price-calculator/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
+  <url><loc>https://webflow-snippets.wcpe-backend.workers.dev/snippets/responsive-iframe-embed/</loc><lastmod>2026-12-29</lastmod><changefreq>weekly</changefreq></url>
 </urlset>
